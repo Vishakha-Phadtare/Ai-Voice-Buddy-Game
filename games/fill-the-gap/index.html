@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fill the Gap - AI Voice Buddy</title>
+    <!-- Google Fonts: Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=14">
+</head>
+<body class="fill-gap-theme">
+    
+    <!-- Absolute Back Button removed in favor of Quit Pill -->
+
+    <div class="game-container">
+        
+        <!-- TOP BAR -->
+        <header class="top-bar" style="display: flex; flex-direction: column; width: 100%; gap: 0.8rem;">
+            
+            <!-- Row 1: Quit and Pills -->
+            <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                <a href="../../index.html" class="pill" style="color: var(--danger); text-decoration: none; display: flex; align-items: center; gap: 6px; font-size: 0.9rem; font-weight: 800;"><i class="fa-solid fa-power-off"></i> QUIT</a>
+                <div class="left-stats" style="display: flex; gap: 8px;">
+                    <div id="level-text" class="pill level-pill">Level 1</div>
+                    <div id="diff-text" class="pill diff-pill">Easy</div>
+                </div>
+            </div>
+            
+            <!-- Row 2: Title (Centered) -->
+            <div style="display: flex; justify-content: center; align-items: center; width: 100%;">
+                <h2 style="margin: 0; font-size: 1.4rem; font-weight: 900; color: var(--primary); letter-spacing: 2px; text-transform: uppercase; text-align: center;">Fill The Gap</h2>
+            </div>
+            
+            <!-- Row 3: Timer and Progress -->
+            <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                <div class="timer" style="margin: 0;">
+                    <i class="fa-regular fa-clock"></i> <span id="timer-text">00:20</span>
+                </div>
+                
+                <div class="progress-container" style="display: flex; flex-direction: row; justify-content: flex-end; align-items: center; gap: 8px;">
+                    <div id="progress-text" class="progress-text" style="font-weight: 800; font-size: 0.9rem; margin: 0;">Q 1/10</div>
+                    <div id="progress-segments" class="progress-segments" style="display: flex; gap: 4px;">
+                        <div class="segment"></div>
+                        <div class="segment"></div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN GRID (3 Columns on Desktop) -->
+        <main class="main-grid">
+            
+            <!-- LEFT PANEL: Robot -->
+            <aside class="left-panel">
+                <div class="chat-bubble" id="chat-bubble">Listen carefully and fill in the correct word!</div>
+                <div class="robot-avatar">
+                    <img src="../../assets/images/robot_avatar.png" alt="Robot" onerror="this.src='https://cdn-icons-png.flaticon.com/512/4712/4712035.png'">
+                </div>
+            </aside>
+
+            <!-- CENTER PANEL: Game Area -->
+            <section class="center-panel">
+                <div class="sentence-box">
+                    <p id="sentence-text" class="sentence-text">Loading...</p>
+                    <p id="hint-text" class="hint-text" style="cursor: pointer;"><i class="fa-regular fa-lightbulb"></i> Tap for Hint</p>
+                </div>
+                
+                <div class="options-section">
+                    <div class="options-header" style="cursor: pointer;" id="btn-tts">
+                        <i class="fa-solid fa-volume-high"></i> HEAR SENTENCE
+                    </div>
+                    <div id="options-grid" class="options-grid">
+                        <!-- Dynamic Options -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- RIGHT PANEL: Instructions -->
+            <aside class="right-panel">
+                <div class="how-to-card">
+                    <h3>How to play?</h3>
+                    <ul>
+                        <li>
+                            <div class="icon-circle"><i class="fa-solid fa-headphones"></i></div>
+                            <span>1. Read the sentence carefully.</span>
+                        </li>
+                        <li>
+                            <div class="icon-circle"><i class="fa-solid fa-microphone"></i></div>
+                            <span>2. Speak or select the correct word.</span>
+                        </li>
+                        <li>
+                            <div class="icon-circle"><i class="fa-solid fa-star" style="color: #fbbf24;"></i></div>
+                            <span>3. Get feedback and earn XP!</span>
+                        </li>
+                    </ul>
+                </div>
+            </aside>
+
+        </main>
+
+        <!-- BOTTOM FOOTER -->
+        <footer class="bottom-bar">
+            
+            <!-- Reward Box -->
+            <div class="reward-box">
+                <div class="reward-title"><i class="fa-solid fa-gift"></i> TOTAL REWARDS</div>
+                <div class="reward-values">
+                    <span id="reward-xp"><i class="fa-solid fa-star" style="color: #fbbf24;"></i> 0 XP</span>
+                    <span id="reward-coins"><i class="fa-solid fa-coins" style="color: #facc15;"></i> 0 Coins</span>
+                </div>
+            </div>
+
+            <!-- Big Microphone -->
+            <div class="mic-container">
+                <div class="mic-wrapper">
+                    <div id="soundwave-left" class="soundwave left hidden">
+                        <span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                    <button id="btn-mic" class="btn-mic-huge">
+                        <i class="fa-solid fa-microphone"></i>
+                    </button>
+                    <div id="soundwave-right" class="soundwave right hidden">
+                        <span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                </div>
+                <p id="mic-hint" class="mic-hint">Tap & Speak your answer</p>
+            </div>
+
+            <!-- Skip Button -->
+            <div class="skip-container">
+                <button id="btn-skip" class="btn-skip">
+                    <i class="fa-solid fa-forward-step"></i> SKIP
+                </button>
+                <p id="skip-hint" class="skip-hint">You can skip 3 more</p>
+            </div>
+
+        </footer>
+
+    </div>
+
+    <!-- Level Complete Modal -->
+    <div id="level-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h2 id="modal-title" style="font-size: 2.5rem; margin-top: 0; color: var(--primary);">LEVEL 1 COMPLETE! 🎉</h2>
+            
+            <div style="display: flex; justify-content: space-around; margin: 2.5rem 0; font-size: 1.2rem; font-weight: 700;">
+                <div>Score<br><span id="modal-score" style="color: var(--primary); font-size: 2.5rem; font-weight: 900;">10/10</span></div>
+                <div>Accuracy<br><span id="modal-accuracy" style="color: var(--success); font-size: 2.5rem; font-weight: 900;">100%</span></div>
+            </div>
+
+            <div style="display: flex; justify-content: space-around; margin: 2.5rem 0; font-size: 1.2rem; font-weight: 700;">
+                <div>XP Earned<br><span id="modal-xp" style="color: #f59e0b; font-size: 1.8rem;">+200</span></div>
+                <div>Coins Earned<br><span id="modal-coins" style="color: #fbbf24; font-size: 1.8rem;">+150</span></div>
+                <div>Best Combo<br><span id="modal-combo" style="color: #f87171; font-size: 1.8rem;">x10</span></div>
+            </div>
+            
+            <div style="display: flex; justify-content: center; gap: 1rem;">
+                <button id="btn-modal-retry" class="btn-skip" style="display: none;">RETRY LEVEL</button>
+                <button id="btn-modal-next" class="btn-skip" style="background: var(--primary); color: white; border-color: var(--primary); border-bottom-color: var(--primary-shadow);">CONTINUE</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="script.js?v=6"></script>
+</body>
+</html>

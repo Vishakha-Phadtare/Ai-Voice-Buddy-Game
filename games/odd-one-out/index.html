@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Odd One Out - AI Voice Buddy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../style.css?v=pastelrevert"> <!-- Base styles -->
+    <link rel="stylesheet" href="style.css?v=pastelrevert1"> <!-- Game specific styles -->
+</head>
+<body class="odd-one-out-theme">
+    
+    <div class="game-container">
+        
+        <!-- Header / Top Bar -->
+        <header class="top-bar">
+            <div class="top-left">
+                <a href="../../index.html" class="btn-back"><i class="fa-solid fa-arrow-left"></i> Back</a>
+                <div class="level-box glass-pill">
+                    <span class="level-label">LEVEL 01</span>
+                </div>
+            </div>
+            
+            <div class="top-center">
+                <h3 class="super-title glow-text-cyan">ODD ONE OUT</h3>
+                <h2 class="sub-title">AI VOICE BUDDY</h2>
+            </div>
+            
+            <div class="top-right">
+                <div class="difficulty-badge badge-beginner">BEGINNER</div>
+            </div>
+        </header>
+
+        <!-- Main Game Area -->
+        <main class="main-content">
+            <!-- Feedback Section -->
+            <div id="feedback-section" class="feedback-section hidden" style="margin-top: 0; margin-bottom: 20px;">
+                <h3 id="feedback-title"></h3>
+                <p id="feedback-desc"></p>
+                <button id="next-btn" class="btn-confirm glow-btn-cyan" style="margin-top: 20px; font-size: 0.9rem; padding: 10px 30px;">NEXT LEVEL</button>
+            </div>
+
+            <div class="options-grid" id="options-grid">
+                <!-- Options will be injected dynamically by JavaScript -->
+            </div>
+
+            <!-- Timer Section -->
+            <div class="timer-section">
+                <div class="timer-label">TIME ELAPSED</div>
+                <div class="timer-value" id="timer">00:18.42</div>
+            </div>
+
+            <!-- Confirm Button -->
+            <div class="action-section">
+                <button id="confirm-btn" class="btn-confirm glow-btn-cyan">CONFIRM SELECTION</button>
+            </div>
+
+        </main>
+
+        <!-- Footer Stats -->
+        <footer class="bottom-stats">
+            <div class="stats-panel">
+                <div class="stat-score">SCORE: <span id="score-display">0</span></div>
+                <div class="stat-row xp-row">XP: <span id="xp-display">135</span> <i class="fa-solid fa-star"></i></div>
+                <div class="stat-row coins-row">COINS: <span id="coins-display">420</span> <i class="fa-solid fa-coins"></i></div>
+                <div class="stat-sub">REWARD PER LEVEL | XP: 30, COINS: 20</div>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- Binary Background Decoration -->
+    <div class="bg-decoration"></div>
+
+    <script src="questions.js"></script>
+    <script src="script.js?v=voice2"></script>
+</body>
+</html>

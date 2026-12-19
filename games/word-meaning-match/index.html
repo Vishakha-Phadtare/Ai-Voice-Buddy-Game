@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Meaning Match - AI Voice Buddy</title>
+    <!-- Google Fonts: Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../style.css?v=neu7">
+    <link rel="stylesheet" href="style.css?v=neu7">
+</head>
+<body class="meaning-match-theme">
+    <div class="bg-decoration"></div>
+    <!-- Absolute Back Button (Removed in favor of Quit pill) -->
+
+    <div class="game-container">
+        
+        <!-- TOP BAR -->
+        <header class="top-bar">
+            <div class="left-stats">
+                <a href="../../index.html" class="pill" style="background: rgba(239, 68, 68, 0.2); border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; text-decoration: none; display: flex; align-items: center; gap: 8px; font-size: 0.9rem; font-weight: 800; letter-spacing: 1px;"><i class="fa-solid fa-power-off"></i> QUIT</a>
+                <div id="level-text" class="pill level-pill">Level 1</div>
+                <div id="diff-text" class="pill diff-pill">Easy</div>
+            </div>
+            
+            <div class="center-stats" style="display: flex; flex-direction: column; align-items: center; gap: 8px;">
+                <h2 style="margin: 0; font-size: 1.1rem; font-weight: 900; color: #fbcfe8; letter-spacing: 2.5px; text-transform: uppercase; text-shadow: 0 0 15px rgba(236,72,153,0.6);">Word Meaning Match</h2>
+                <div class="timer">
+                    <i class="fa-regular fa-clock"></i> <span id="timer-text">00:20</span>
+                </div>
+            </div>
+            
+            <div class="progress-container">
+                <div id="progress-text" class="progress-text">Question 1/10</div>
+                <div id="progress-segments" class="progress-segments">
+                    <div class="segment"></div>
+                    <div class="segment"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN GRID (2 Columns: Game Panel & Right Panel) -->
+        <main class="main-grid">
+            
+            <!-- GAME PANEL -->
+            <section class="game-panel">
+                
+                <!-- Word Header Area -->
+                <div class="word-header">
+                    <div class="word-pill">WORD</div>
+                    <div class="word-display">
+                        <h1 id="target-word" class="target-word">Loading...</h1>
+                        <button id="btn-tts" class="btn-tts-purple"><i class="fa-solid fa-volume-high"></i></button>
+                    </div>
+                    <div class="subtitle">
+                        <span class="dots">•••</span> Select the correct meaning <span class="dots">•••</span>
+                    </div>
+                </div>
+
+                <!-- 2x2 Options Grid -->
+                <div id="options-grid" class="options-grid-2x2">
+                    <!-- Dynamic Option Cards -->
+                </div>
+
+                <!-- Feedback Box (Shown after answering) -->
+                <div id="feedback-box" class="feedback-box hidden">
+                    <div class="feedback-icon" id="feedback-icon"><i class="fa-solid fa-check"></i></div>
+                    <div class="feedback-content" id="feedback-content">
+                        <h4>Correct!</h4>
+                        <p>Loading...</p>
+                    </div>
+                    <div class="feedback-rewards">
+                        <span id="feedback-xp"><i class="fa-solid fa-star" style="color: #fbbf24;"></i> +20 XP</span>
+                        <span id="feedback-coins"><i class="fa-solid fa-coins" style="color: #facc15;"></i> +15 Coins</span>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- RIGHT PANEL: Robot -->
+            <aside class="right-panel">
+                <div class="robot-section">
+                    <div class="chat-bubble" id="chat-bubble">Great job!</div>
+                <div class="robot-avatar">
+                    <img src="../../assets/images/robot_avatar.png" alt="Robot" onerror="this.src='https://cdn-icons-png.flaticon.com/512/4712/4712035.png'">
+                </div>
+            </div>
+        </aside>
+
+    </main>
+
+    <!-- BOTTOM FOOTER -->
+    <footer class="bottom-bar">
+        
+        <!-- Reward Box -->
+        <div class="reward-box">
+            <div class="reward-title"><i class="fa-solid fa-gift"></i> REWARDS</div>
+            <div class="reward-values">
+                <span id="reward-xp-total"><i class="fa-solid fa-star" style="color: #fbbf24;"></i> 0 XP</span>
+                <span id="reward-coins-total"><i class="fa-solid fa-coins" style="color: #facc15;"></i> 0 Coins</span>
+            </div>
+        </div>
+
+        <!-- Big Microphone -->
+        <div class="mic-container">
+            <div class="mic-wrapper">
+                <div id="soundwave-left" class="soundwave left hidden">
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <button id="btn-mic" class="btn-mic-huge">
+                    <i class="fa-solid fa-microphone"></i>
+                </button>
+                <div id="soundwave-right" class="soundwave right hidden">
+                    <span></span><span></span><span></span><span></span><span></span>
+                </div>
+            </div>
+            <p id="mic-hint" class="mic-hint">Tap mic to speak answer</p>
+        </div>
+
+        <!-- Next Button -->
+        <div class="skip-container">
+            <button id="btn-skip" class="btn-skip">
+                SKIP QUESTION <i class="fa-solid fa-play"></i>
+            </button>
+            <p id="skip-hint" class="skip-hint">You can skip 3 more</p>
+        </div>
+
+    </footer>
+
+    </div>
+
+    <!-- Level Complete Modal -->
+    <div id="level-modal" class="modal-overlay hidden" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); backdrop-filter: blur(8px); z-index: 1000; display: flex; justify-content: center; align-items: center;">
+        <div class="modal-content" style="text-align: center; background: rgba(30, 27, 75, 0.9); border: 1px solid rgba(236, 72, 153, 0.4); border-radius: 24px; padding: 3rem; color: white; max-width: 500px; width: 90%;">
+            <h2 id="modal-title" style="font-size: 2.5rem; margin-top: 0; color: #f472b6;">LEVEL 1 COMPLETE! 🎉</h2>
+            
+            <div style="display: flex; justify-content: space-around; margin: 2.5rem 0; font-size: 1.2rem; font-weight: 700;">
+                <div>Score<br><span id="modal-score" style="color: #38bdf8; font-size: 2rem;">10/10</span></div>
+                <div>Accuracy<br><span id="modal-accuracy" style="color: #4ade80; font-size: 2rem;">100%</span></div>
+            </div>
+
+            <div style="display: flex; justify-content: space-around; margin: 2.5rem 0; font-size: 1.2rem; font-weight: 700;">
+                <div>XP Earned<br><span id="modal-xp" style="color: #fbbf24; font-size: 1.8rem;">+200</span></div>
+                <div>Coins Earned<br><span id="modal-coins" style="color: #facc15; font-size: 1.8rem;">+150</span></div>
+                <div>Best Combo<br><span id="modal-combo" style="color: #f43f5e; font-size: 1.8rem;">x10</span></div>
+            </div>
+            
+            <div style="display: flex; justify-content: center; gap: 1rem;">
+                <button id="btn-modal-retry" class="btn-skip" style="display: none;">RETRY LEVEL</button>
+                <button id="btn-modal-next" class="btn-skip" style="background: linear-gradient(135deg, #ec4899, #8b5cf6); border-color: #fbcfe8;">CONTINUE</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

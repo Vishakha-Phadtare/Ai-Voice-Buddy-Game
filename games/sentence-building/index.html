@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentence Building - AI Voice Buddy</title>
+    <!-- Use Nunito for that rounded, friendly Duolingo look -->
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=4"> <!-- Game specific styles -->
+</head>
+<body class="sentence-building-theme">
+    
+    <div class="background-container">
+        
+        <header class="game-header">
+            <a href="../../index.html" class="btn-quit"><i class="fa-solid fa-power-off"></i> QUIT</a>
+            <h2 class="game-title">Sentence Building</h2>
+        </header>
+        
+        <div class="main-card">
+            
+            <!-- Top Stats Bar -->
+            <div class="stats-bar">
+                <div class="stat-pill blue-pill">
+                    <i class="fa-solid fa-trophy" style="color: #d97706;"></i> 
+                    <span>LVL 1 / 1500</span>
+                </div>
+                <div class="stat-pill orange-pill">
+                    <i class="fa-solid fa-fire" style="color: #ea580c;"></i>
+                    <span>0</span>
+                </div>
+                <div class="stat-pill cyan-pill">
+                    <i class="fa-solid fa-gem" style="color: #06b6d4;"></i>
+                    <span>0</span>
+                </div>
+                <div class="stat-pill yellow-pill">
+                    <i class="fa-solid fa-coins" style="color: #eab308;"></i>
+                    <span>0</span>
+                </div>
+                <div class="stat-pill green-pill">
+                    <span>EASY</span>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="progress-track">
+                <div class="progress-fill" style="width: 0%;"></div>
+            </div>
+
+            <!-- Instruction Box -->
+            <div class="instruction-box">
+                <div class="robot-avatar">
+                    <img src="../../assets/images/robot_avatar.png" alt="Robot" onerror="this.src='https://cdn-icons-png.flaticon.com/512/4712/4712035.png'">
+                </div>
+                <div class="instruction-content" style="display: flex; align-items: center; gap: 1rem;">
+                    <p class="instruction-text" id="instruction-text">Assemble the correct sentence before moving forward!</p>
+                    <button id="btn-tts" class="btn-icon" style="background:none; border:none; color:#3b82f6; cursor:pointer; font-size:1.5rem; display:none;"><i class="fa-solid fa-volume-high"></i></button>
+                </div>
+            </div>
+
+            <!-- Sentence Area -->
+            <div class="section-title">
+                <span class="title-main">YOUR SENTENCE</span>
+                <span class="title-sub">Tap words below to place</span>
+            </div>
+            <div class="sentence-box" id="sentence-box">
+                <!-- Words will be moved here -->
+            </div>
+
+            <!-- Word Bank -->
+            <div class="section-title">
+                <span class="title-main">WORD BANK</span>
+            </div>
+            <div class="word-bank" id="word-bank">
+                <!-- Words injected dynamically -->
+            </div>
+
+            <!-- Bottom Actions -->
+            <div class="action-footer">
+                <button id="btn-hint" class="btn-secondary">
+                    <i class="fa-solid fa-lightbulb" style="color: #eab308;"></i> HINT
+                </button>
+                <button id="btn-reset" class="btn-secondary">
+                    <i class="fa-solid fa-rotate-right"></i> RESET
+                </button>
+                <button id="btn-check" class="btn-primary">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> CHECK ANSWER
+                </button>
+            </div>
+            
+        </div>
+    </div>
+    
+    <!-- Level Complete Modal -->
+    <div id="level-modal" class="modal-overlay hidden">
+        <div class="modal-content main-card" style="margin-top: 0; text-align: center;">
+            <h2 style="font-size: 2.5rem; color: #1e293b; margin-top: 0;">🎉 LEVEL COMPLETE!</h2>
+            <h3 id="modal-level-title" style="color: #64748b;">Level 1 Completed</h3>
+            
+            <div id="modal-stars" style="font-size: 3rem; color: #fbbf24; margin: 1rem 0;">
+                <i class="fa-regular fa-star"></i><i class="fa-regular fa-star"></i><i class="fa-regular fa-star"></i>
+            </div>
+            
+            <div style="display: flex; justify-content: space-around; margin: 2rem 0; font-size: 1.2rem; font-weight: 700; color: #475569;">
+                <div>Accuracy:<br><span id="modal-accuracy" style="color: #3b82f6; font-size: 1.5rem;">100%</span></div>
+                <div>XP Earned:<br><span id="modal-xp" style="color: #22c55e; font-size: 1.5rem;">+100</span></div>
+                <div>Coins Earned:<br><span id="modal-coins" style="color: #eab308; font-size: 1.5rem;">+20</span></div>
+            </div>
+            
+            <div class="action-footer" style="justify-content: center;">
+                <button id="btn-next-level" class="btn-primary" style="padding: 16px 40px; font-size: 1.3rem;">NEXT LEVEL</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

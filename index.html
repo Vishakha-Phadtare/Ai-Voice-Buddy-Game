@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Voice Buddy - Premium Game Selection</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css?v=9">
+
+</head>
+
+<body class="selection-page">
+
+
+
+    <!-- Animated Background Elements -->
+
+    <div class="bg-particles" id="particles"></div>
+
+    <div class="bg-blob blob-1"></div>
+
+    <div class="bg-blob blob-2"></div>
+
+    <div class="bg-blob blob-3"></div>
+
+
+
+    <!-- Loading Overlay for Navigation -->
+
+    <div class="loading-overlay hidden" id="loadingOverlay">
+
+        <div class="loader">
+
+            <div class="loader-circle"></div>
+
+            <div class="loader-text">Loading Game...</div>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="app-container premium-layout">
+
+
+
+        <!-- Header -->
+
+        <header class="main-header fade-in-up">
+
+            <h1 class="animated-gradient-text">
+
+                AI VOICE BUDDY<br>NEXT GEN GAME LEVELS
+
+            </h1>
+
+            <div class="subtitle-tags">
+
+                <span class="tag tag-speak">SPEAK</span> •
+
+                <span class="tag tag-practice">PRACTICE</span> •
+
+                <span class="tag tag-play">PLAY</span> •
+
+                <span class="tag tag-improve">IMPROVE</span>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- Filter Bar -->
+
+        <nav class="filter-bar fade-in-up delay-1">
+
+            <div class="search-container">
+
+                <div class="search-box glass-search">
+
+                    <i class="fa-solid fa-search search-icon"></i>
+
+                    <input type="text" id="searchInput" placeholder="Search Games..." autocomplete="off">
+
+                    <i class="fa-solid fa-xmark clear-icon hidden" id="clearSearch"></i>
+
+                </div>
+
+                <div class="results-counter" id="resultsCounter">Showing 2 of 2 Games</div>
+
+            </div>
+
+            <div class="filter-chips" id="filterChips">
+                <button class="chip active" data-filter="all">All Games</button>
+                <button class="chip" data-filter="speaking">Speaking</button>
+                <button class="chip" data-filter="vocabulary">Vocabulary</button>
+                <button class="chip" data-filter="grammar">Grammar</button>
+                <button class="chip" data-filter="timers">Timers</button>
+            </div>
+
+        </nav>
+
+
+
+        <!-- Game Grid -->
+
+        <main class="premium-games-grid" id="gamesGrid">
+
+
+
+            <!-- Game 1: Odd One Out -->
+            <div class="premium-card theme-odd-one-out stagger-card game-item" style="--stagger-idx: 1"
+                data-url="games/odd-one-out/index.html" data-id="1" data-categories="vocabulary" data-play-count="0"
+                data-title="Odd One Out" data-subtitle="FIND THE ODD ONE OUT!"
+                data-desc="Choose the word that doesn't belong to the group.">
+                <div class="card-glow"></div>
+                <div class="card-inner">
+                    <div class="card-image-wrap">
+                        <img src="assets/images/odd_one_out.jpg?v=2" alt="Odd One Out" class="card-bg-img" loading="lazy">
+                        <div class="difficulty-badge badge-beginner">BEGINNER</div>
+                        <div class="game-number">01</div>
+                    </div>
+                    <div class="card-content">
+                        <h2 class="game-title">Odd One Out</h2>
+                        <p class="game-subtitle">FIND THE ODD ONE OUT!</p>
+                        <p class="game-desc">Choose the word that doesn't belong to the group.</p>
+                        <div class="progress-section">
+                            <div class="progress-info"><span>Progress</span><span>0%</span></div>
+                            <div class="progress-bar">
+                                <div class="fill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="rewards">
+                            <span class="xp"><i class="fa-solid fa-star"></i> 25 XP</span>
+                            <span class="coins"><i class="fa-solid fa-coins"></i> 15 Coins</span>
+                        </div>
+                        <button class="btn-play ripple-btn"><span>START PLAYING ▶</span></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game 2: Word Meaning Match -->
+            <div class="premium-card theme-word-meaning-match stagger-card game-item" style="--stagger-idx: 2"
+                data-url="games/word-meaning-match/index.html" data-id="2" data-categories="vocabulary" data-play-count="0"
+                data-title="Word Meaning Match" data-subtitle="MATCH CORRECT MEANINGS!"
+                data-desc="Match the words with their correct meanings.">
+                <div class="card-glow"></div>
+                <div class="card-inner">
+                    <div class="card-image-wrap">
+                        <img src="assets/images/word_meaning_match.jpg?v=2" alt="Word Meaning Match" class="card-bg-img" loading="lazy">
+                        <div class="difficulty-badge badge-beginner">BEGINNER</div>
+                        <div class="game-number">02</div>
+                    </div>
+                    <div class="card-content">
+                        <h2 class="game-title">Word Meaning Match</h2>
+                        <p class="game-subtitle">MATCH CORRECT MEANINGS!</p>
+                        <p class="game-desc">Match the words with their correct meanings.</p>
+                        <div class="progress-section">
+                            <div class="progress-info"><span>Progress</span><span>0%</span></div>
+                            <div class="progress-bar">
+                                <div class="fill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="rewards">
+                            <span class="xp"><i class="fa-solid fa-star"></i> 25 XP</span>
+                            <span class="coins"><i class="fa-solid fa-coins"></i> 15 Coins</span>
+                        </div>
+                        <button class="btn-play ripple-btn"><span>START PLAYING ▶</span></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game 3: Fill the Gap -->
+            <div class="premium-card theme-fill-the-gap stagger-card game-item" style="--stagger-idx: 3"
+                data-url="games/fill-the-gap/index.html" data-id="3" data-categories="grammar" data-play-count="0"
+                data-title="Fill the Gap" data-subtitle="FILL IN THE BLANK!"
+                data-desc="Listen, think and complete the sentence.">
+                <div class="card-glow"></div>
+                <div class="card-inner">
+                    <div class="card-image-wrap">
+                        <img src="assets/images/fill_the_gap.jpg?v=2" alt="Fill the Gap" class="card-bg-img" loading="lazy">
+                        <div class="difficulty-badge badge-intermediate">INTERMEDIATE</div>
+                        <div class="game-number">03</div>
+                    </div>
+                    <div class="card-content">
+                        <h2 class="game-title">Fill the Gap</h2>
+                        <p class="game-subtitle">FILL IN THE BLANK!</p>
+                        <p class="game-desc">Listen, think and complete the sentence.</p>
+                        <div class="progress-section">
+                            <div class="progress-info"><span>Progress</span><span>0%</span></div>
+                            <div class="progress-bar">
+                                <div class="fill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="rewards">
+                            <span class="xp"><i class="fa-solid fa-star"></i> 25 XP</span>
+                            <span class="coins"><i class="fa-solid fa-coins"></i> 15 Coins</span>
+                        </div>
+                        <button class="btn-play ripple-btn"><span>START PLAYING ▶</span></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game 4: Sentence Building -->
+            <div class="premium-card theme-sentence-building stagger-card game-item" style="--stagger-idx: 4"
+                data-url="games/sentence-building/index.html" data-id="4" data-categories="grammar" data-play-count="0"
+                data-title="Sentence Building" data-subtitle="BUILD THE CORRECT SENTENCE!"
+                data-desc="Arrange the words to build a correct sentence.">
+                <div class="card-glow"></div>
+                <div class="card-inner">
+                    <div class="card-image-wrap">
+                        <img src="assets/images/sentence_building.jpg?v=2" alt="Sentence Building" class="card-bg-img" loading="lazy">
+                        <div class="difficulty-badge badge-intermediate">INTERMEDIATE</div>
+                        <div class="game-number">04</div>
+                    </div>
+                    <div class="card-content">
+                        <h2 class="game-title">Sentence Building</h2>
+                        <p class="game-subtitle">BUILD THE CORRECT SENTENCE!</p>
+                        <p class="game-desc">Arrange the words to build a correct sentence.</p>
+                        <div class="progress-section">
+                            <div class="progress-info"><span>Progress</span><span>0%</span></div>
+                            <div class="progress-bar">
+                                <div class="fill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="rewards">
+                            <span class="xp"><i class="fa-solid fa-star"></i> 25 XP</span>
+                            <span class="coins"><i class="fa-solid fa-coins"></i> 15 Coins</span>
+                        </div>
+                        <button class="btn-play ripple-btn"><span>START PLAYING ▶</span></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game 5: Time Trial -->
+            <div class="premium-card theme-time-trial stagger-card game-item" style="--stagger-idx: 5"
+                data-url="games/time-trial/index.html" data-id="5" data-categories="speaking,timers"
+                data-play-count="3200" data-title="Time Trial" data-subtitle="Speak Fast"
+                data-desc="You have 20 seconds! Speak as much as you can. Fluency and content matter.">
+                <div class="card-glow"></div>
+                <div class="card-inner">
+                    <div class="card-image-wrap">
+                        <img src="assets/images/time_trial.png?v=2" alt="Time Trial" class="card-bg-img" loading="lazy">
+                        <div class="difficulty-badge badge-intermediate">Intermediate</div>
+                        <div class="game-number">05</div>
+                    </div>
+                    <div class="card-content">
+                        <h2 class="game-title">Time Trial</h2>
+                        <p class="game-subtitle">Speak Fast</p>
+                        <p class="game-desc">You have 20 seconds! Speak as much as you can. Fluency and content matter.</p>
+                        <div class="progress-section">
+                            <div class="progress-info"><span>Progress</span><span>0%</span></div>
+                            <div class="progress-bar">
+                                <div class="fill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="rewards">
+                            <span class="xp"><i class="fa-solid fa-star"></i> 40 XP</span>
+                            <span class="coins"><i class="fa-solid fa-coins"></i> 25 Coins</span>
+                        </div>
+                        <button class="btn-play ripple-btn"><span>Start Playing</span><i class="fa-solid fa-play"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game 6: Shadow Speak -->
+            <div class="premium-card theme-shadow-speak stagger-card game-item" style="--stagger-idx: 6"
+                data-url="games/shadow-speak/index.html" data-id="6" data-categories="speaking" data-play-count="1750"
+                data-title="Shadow Speak" data-subtitle="Guess & Speak"
+                data-desc="Listen to the AI clue, guess the hidden word, and speak your answer before time runs out.">
+                <div class="card-glow"></div>
+                <div class="card-inner">
+                    <div class="card-image-wrap">
+                        <img src="assets/images/shadow_speak.png?v=2" alt="Shadow Speak" class="card-bg-img" loading="lazy">
+                        <div class="difficulty-badge badge-intermediate">Intermediate</div>
+                        <div class="game-number">06</div>
+                    </div>
+                    <div class="card-content">
+                        <h2 class="game-title">Shadow Speak</h2>
+                        <p class="game-subtitle">GUESS & SPEAK</p>
+                        <p class="game-desc">Listen to the AI clue, guess the hidden word, and speak your answer before time runs out.</p>
+                        <div class="progress-section">
+                            <div class="progress-info"><span>Progress</span><span>20%</span></div>
+                            <div class="progress-bar">
+                                <div class="fill" style="width: 20%"></div>
+                            </div>
+                        </div>
+                        <div class="rewards">
+                            <span class="xp"><i class="fa-solid fa-star"></i> 35 XP</span>
+                            <span class="coins"><i class="fa-solid fa-coins"></i> 25 Coins</span>
+                        </div>
+                        <button class="btn-play ripple-btn"><span>Start Playing</span><i class="fa-solid fa-play"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game 7: Grammar Fix -->
+            <div class="premium-card theme-grammar-fix stagger-card game-item" style="--stagger-idx: 7"
+                data-url="games/grammar-fix/index.html" data-id="7" data-categories="grammar" data-play-count="0"
+                data-title="Grammar Fix" data-subtitle="ERROR CORRECTION GAME"
+                data-desc="Find the grammar mistake and choose the correct sentence.">
+                <div class="card-glow"></div>
+                <div class="card-inner">
+                    <div class="card-image-wrap">
+                        <img src="assets/images/grammar_fix.png?v=2" alt="Grammar Fix" class="card-bg-img" loading="lazy">
+                        <div class="difficulty-badge badge-beginner">BEGINNER</div>
+                        <div class="game-number">07</div>
+                    </div>
+                    <div class="card-content">
+                        <h2 class="game-title">Grammar Fix</h2>
+                        <p class="game-subtitle">ERROR CORRECTION GAME</p>
+                        <p class="game-desc">Find the grammar mistake and choose the correct sentence.</p>
+                        <div class="progress-section">
+                            <div class="progress-info"><span>Progress</span><span>0%</span></div>
+                            <div class="progress-bar">
+                                <div class="fill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="rewards">
+                            <span class="xp"><i class="fa-solid fa-star"></i> 30 XP</span>
+                            <span class="coins"><i class="fa-solid fa-coins"></i> 20 Coins</span>
+                        </div>
+                        <button class="btn-play ripple-btn"><span>START PLAYING ▶</span></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game 8: Word Scramble -->
+            <div class="premium-card theme-word-scramble stagger-card game-item" style="--stagger-idx: 8"
+                data-url="games/word-scramble/index.html" data-id="8" data-categories="vocabulary" data-play-count="0"
+                data-title="Word Scramble" data-subtitle="VOCABULARY CHALLENGE"
+                data-desc="Unscramble the letters, discover the word, and improve your English vocabulary.">
+                <div class="card-glow"></div>
+                <div class="card-inner">
+                    <div class="card-image-wrap">
+                        <img src="assets/images/word_scramble.png?v=2" alt="Word Scramble" class="card-bg-img" loading="lazy">
+                        <div class="difficulty-badge badge-beginner">BEGINNER</div>
+                        <div class="game-number">08</div>
+                    </div>
+                    <div class="card-content">
+                        <h2 class="game-title">Word Scramble</h2>
+                        <p class="game-subtitle">VOCABULARY CHALLENGE</p>
+                        <p class="game-desc">Unscramble the letters, discover the word, and improve your English vocabulary.</p>
+                        <div class="progress-section">
+                            <div class="progress-info"><span>Progress</span><span>0%</span></div>
+                            <div class="progress-bar">
+                                <div class="fill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="rewards">
+                            <span class="xp"><i class="fa-solid fa-star"></i> 35 XP</span>
+                            <span class="coins"><i class="fa-solid fa-coins"></i> 25 Coins</span>
+                        </div>
+                        <button class="btn-play ripple-btn"><span>START PLAYING ▶</span></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- No Results Message -->
+
+            <div class="no-results hidden" id="noResultsMsg">
+
+                <i class="fa-solid fa-ghost floating-slow"></i>
+
+                <h2>No Games Found</h2>
+
+                <p>Try adjusting your search or filters.</p>
+
+                <button class="btn btn-primary ripple-btn" id="resetBtn">Reset All</button>
+
+            </div>
+
+
+
+        </main>
+
+
+
+
+
+
+
+    </div>
+
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

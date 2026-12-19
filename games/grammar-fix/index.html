@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grammar Fix - AI Voice Buddy</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../style.css"> <!-- Base styles -->
+    <link rel="stylesheet" href="style.css"> <!-- Game specific styles -->
+</head>
+<body class="grammar-fix-theme">
+    
+    <div class="game-container">
+        
+        <!-- Header / Top Bar -->
+        <header class="top-bar">
+            <div class="top-left">
+                <a href="../../index.html" class="btn-back"><i class="fa-solid fa-arrow-left"></i> Back</a>
+                <button id="quit-btn" class="btn-quit"><i class="fa-solid fa-door-open"></i> Quit</button>
+                
+                <div class="level-box">
+                    <span class="level-label">Level</span>
+                    <span class="level-value">500</span>
+                    <span class="level-sub">Expert</span>
+                </div>
+                
+                <div class="question-box">
+                    <span class="q-label">Question</span>
+                    <span class="q-value" id="round-value">1 / 10</span>
+                </div>
+            </div>
+            
+            <div class="top-center">
+                <h3 class="super-title">AI VOICE BUDDY</h3>
+                <h1 class="glow-title">GRAMMAR FIX</h1>
+                <p class="subtitle"><i class="fa-solid fa-volume-high"></i> Find the mistake and choose the correct sentence!</p>
+            </div>
+            
+            <div class="top-right">
+                <div class="stats-row">
+                    <div class="stat-pill">
+                        <img src="../../assets/images/coins_icon.png" alt="Coins" class="stat-icon" onerror="this.src='https://cdn-icons-png.flaticon.com/512/25/25473.png'; this.style.filter='invert(0.7) sepia(1) saturate(5) hue-rotate(35deg)'"> 
+                        <div class="stat-info"><span class="label">Coins</span><strong id="coin-val">250</strong></div>
+                    </div>
+                    <div class="stat-pill">
+                        <div class="xp-icon"><i class="fa-solid fa-star"></i></div>
+                        <div class="stat-info"><span class="label">XP</span><strong id="xp-val">100</strong></div>
+                    </div>
+                </div>
+                <div class="streak-box">
+                    <div class="streak-icon">🔥</div>
+                    <div class="streak-info">
+                        <div class="streak-text"><span>Streak</span><strong>3</strong></div>
+                        <div class="streak-bar"><div class="fill" style="width: 60%"></div></div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Game Area -->
+        <main class="main-grid-grammar">
+            
+            <!-- AI Avatar & Speech Bubble -->
+            <div class="ai-avatar-section">
+                <img src="../../assets/images/robot_avatar.png" alt="AI Robot" class="robot-avatar">
+                <div class="speech-bubble">
+                    Find and fix the mistake<br>in the sentence.
+                </div>
+            </div>
+            
+            <!-- Question Panel -->
+            <div class="question-panel neon-pink-border">
+                <div class="panel-header-pill">FIND THE MISTAKE</div>
+                <div class="incorrect-sentence-container">
+                    <div class="x-icon"><i class="fa-solid fa-xmark"></i></div>
+                    <h2 id="incorrect-sentence">He <span class="error-word">go</span> to school every day.</h2>
+                    <button class="btn-speak"><i class="fa-solid fa-volume-high"></i></button>
+                </div>
+            </div>
+            
+            <p class="instruction-text">Choose the correct sentence:</p>
+            
+            <!-- Options Grid -->
+            <div class="options-grid" id="options-grid">
+                <!-- Options injected by JS -->
+            </div>
+            
+            <!-- Feedback Box -->
+            <div class="feedback-box neon-green-border hidden" id="feedback-box">
+                <div class="feedback-icon-large">🏆</div>
+                <div class="feedback-content">
+                    <h3 id="feedback-title" class="text-green">Excellent! That's correct! 🎉</h3>
+                    <p id="feedback-explanation">"He goes" is correct because "he" is a singular subject, so we use "goes".</p>
+                    <div class="feedback-rewards">
+                        <span class="reward-xp">+20 <i class="fa-solid fa-star"></i> XP</span>
+                        <div class="divider"></div>
+                        <span class="reward-coins">+10 🪙 Coins</span>
+                    </div>
+                </div>
+                <button class="btn-speak-feedback"><i class="fa-solid fa-volume-high"></i></button>
+            </div>
+            
+            <!-- Next Button -->
+            <button id="next-btn" class="btn-next-gradient hidden">NEXT QUESTION <i class="fa-solid fa-arrow-right"></i></button>
+            
+        </main>
+        
+        <!-- Score Screen Overlay -->
+        <div id="score-screen" class="score-screen hidden">
+            <div class="score-card">
+                <div class="score-icon-top">🎉</div>
+                <h2 class="score-title glow-title">LEVEL COMPLETE!</h2>
+                
+                <div class="score-circle-container">
+                    <svg viewBox="0 0 36 36" class="circular-chart">
+                        <path class="circle-bg"
+                          d="M18 2.0845
+                            a 15.9155 15.9155 0 0 1 0 31.831
+                            a 15.9155 15.9155 0 0 1 0 -31.831"
+                        />
+                        <path class="circle-fill" id="score-circle-fill"
+                          stroke-dasharray="0, 100"
+                          d="M18 2.0845
+                            a 15.9155 15.9155 0 0 1 0 31.831
+                            a 15.9155 15.9155 0 0 1 0 -31.831"
+                        />
+                        <text x="18" y="20.35" class="percentage" id="score-percentage">0%</text>
+                    </svg>
+                </div>
+                <p class="score-subtitle">You got <strong id="final-correct">0</strong> out of <strong id="total-questions">5</strong> correct!</p>
+                
+                <div class="score-stats-grid">
+                    <div class="s-stat-box">
+                        <i class="fa-solid fa-star" style="color: #3b82f6;"></i>
+                        <span class="s-val" id="final-xp">0</span>
+                        <span class="s-label">XP Gained</span>
+                    </div>
+                    <div class="s-stat-box">
+                        <i class="fa-solid fa-coins" style="color: #fbbf24;"></i>
+                        <span class="s-val" id="final-coins">0</span>
+                        <span class="s-label">Coins Won</span>
+                    </div>
+                </div>
+                
+                <div class="score-actions">
+                    <button id="btn-play-again" class="btn-next-gradient w-full justify-center">PLAY AGAIN <i class="fa-solid fa-rotate-right"></i></button>
+                    <a href="../../index.html" class="btn-outline w-full justify-center">BACK TO HOME</a>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+
+    <script src="questions.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

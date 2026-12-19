@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Trial - Cyberpunk Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../style.css?v=20260811g"> <!-- Base styles -->
+    <link rel="stylesheet" href="style.css?v=20260811g"> <!-- Cyberpunk Game specific styles -->
+</head>
+<body class="cyberpunk-body">
+    <!-- Grid Overlay for texture -->
+    <div class="cyberpunk-grid-overlay"></div>
+
+    <div class="dashboard-container">
+        
+        <!-- HEADER -->
+        <header class="cyber-header">
+            <div class="header-left">
+                <a href="../../index.html" class="cyber-btn-back"><i class="fa-solid fa-arrow-left"></i></a>
+                <div class="title-group">
+                    <h1>TIME TRIAL</h1>
+                    <span class="subtitle">Speak Fast</span>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="cyber-stat"><i class="fa-solid fa-star text-gold"></i> XP <span id="xp-val">1,250</span></div>
+                <div class="cyber-stat"><i class="fa-solid fa-coins text-gold"></i> Coins <span id="coin-val">850</span></div>
+                <div class="cyber-stat streak"><i class="fa-solid fa-fire text-orange"></i> Streak <span id="streak-val">7</span></div>
+            </div>
+        </header>
+
+        <!-- MAIN DASHBOARD -->
+        <main class="cyber-dashboard-grid">
+            
+            <!-- LEFT COLUMN -->
+            <aside class="col-left">
+                
+                <!-- Mission Card -->
+                <div class="cyber-panel mission-panel">
+                    <h3><i class="fa-solid fa-bullseye"></i> MISSION</h3>
+                    <ul class="checklist">
+                        <li><i class="fa-regular fa-circle-check text-green"></i> Speak continuously</li>
+                        <li><i class="fa-regular fa-circle-check text-green"></i> Don't stop</li>
+                        <li><i class="fa-regular fa-circle-check text-green"></i> Avoid long pauses</li>
+                        <li><i class="fa-regular fa-circle-check text-green"></i> Speak clearly</li>
+                    </ul>
+                </div>
+
+                <!-- Combo Card -->
+                <div class="cyber-panel combo-panel">
+                    <div class="combo-info">
+                        <span class="combo-label">CURRENT COMBO</span>
+                        <div class="combo-value"><span class="x">x</span><span id="combo-val">12</span></div>
+                    </div>
+                    <div class="combo-icon">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                </div>
+
+                <!-- Words Spoken Card -->
+                <div class="cyber-panel words-panel">
+                    <div class="word-stat">
+                        <span class="word-label">WORDS<br>SPOKEN</span>
+                        <span class="word-val" id="words-spoken">67</span>
+                    </div>
+                    <div class="word-stat">
+                        <span class="word-label">LONGEST<br>SENTENCE</span>
+                        <span class="word-val" id="longest-sent">14 <small>words</small></span>
+                    </div>
+                </div>
+
+                <!-- Time Left Mini Card -->
+                <div class="cyber-panel mini-time-panel">
+                    <div class="mini-time-header">
+                        <i class="fa-regular fa-clock"></i> TIME LEFT
+                    </div>
+                    <div class="mini-time-val" id="mini-time">00:20</div>
+                    <div class="mini-time-bar-bg">
+                        <div class="mini-time-bar-fill" id="mini-time-bar"></div>
+                    </div>
+                </div>
+
+            </aside>
+
+            <!-- CENTER COLUMN -->
+            <section class="col-center">
+                
+                <!-- Huge Timer -->
+                <div class="huge-timer-container">
+                    <div class="circular-timer">
+                        <!-- SVG Ring -->
+                        <svg class="progress-ring" viewBox="0 0 220 220">
+                            <circle class="progress-ring__circle" stroke="rgba(185, 43, 227, 0.2)" stroke-width="8" fill="transparent" r="100" cx="110" cy="110"/>
+                            <circle class="progress-ring__circle active" stroke="var(--neon-purple)" stroke-width="8" fill="transparent" r="100" cx="110" cy="110" id="main-timer-ring"/>
+                        </svg>
+                        <div class="timer-inner">
+                            <span class="main-time" id="main-time">00:20</span>
+                            <span class="seconds-left">SECONDS LEFT</span>
+                        </div>
+                    </div>
+                    <div class="prompt-banner">
+                        <i class="fa-solid fa-bolt text-orange"></i> SPEAK AS FAST AS YOU CAN!
+                    </div>
+                </div>
+
+                <!-- AI Buddy Area -->
+                <div class="ai-buddy-area">
+                    <div class="ai-avatar-container">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <div class="chat-bubble-container">
+                        <div class="chat-bubble cyber-bubble">
+                            <span class="ai-label">AI BUDDY</span>
+                            <p id="ai-prompt-text">Describe everything you see around you.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Audio visualizer fake -->
+                <div class="audio-visualizer-fake">
+                    <img src="../../assets/cyber-waveform.svg" alt="" onerror="this.style.display='none'">
+                    <!-- Fallback if no SVG image -->
+                    <div class="css-waveform">
+                        <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                        <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                    </div>
+                </div>
+
+                <!-- STT Input Area -->
+                <div class="voice-dashboard">
+                    <div class="voice-dashboard-top">
+                        <div class="wave-left"><i class="fa-solid fa-wave-square"></i></div>
+                        
+                        <div class="central-mic-btn" id="main-mic-btn">
+                            <div class="ring ring-1" id="mic-ring-1"></div>
+                            <div class="ring ring-2" id="mic-ring-2"></div>
+                            <i class="fa-solid fa-microphone" id="mic-icon"></i>
+                        </div>
+                        
+                        <div class="wave-right"><i class="fa-solid fa-wave-square"></i></div>
+                    </div>
+                    <div class="listening-text" id="status-text">Tap to Start</div>
+                    <div class="stt-box" id="stt-box">
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- RIGHT COLUMN -->
+            <aside class="col-right">
+                
+                <!-- Live Performance Card -->
+                <div class="cyber-panel performance-panel">
+                    <h3><i class="fa-solid fa-chart-simple"></i> LIVE PERFORMANCE</h3>
+                    
+                    <div class="perf-metric">
+                        <div class="perf-label">
+                            <span class="icon pink"><i class="fa-solid fa-wave-square"></i></span>
+                            Pronunciation
+                        </div>
+                        <div class="perf-val" id="val-pronun">95%</div>
+                        <div class="perf-bar-bg"><div class="perf-bar-fill pink" id="bar-pronun" style="width: 95%"></div></div>
+                    </div>
+
+                    <div class="perf-metric">
+                        <div class="perf-label">
+                            <span class="icon blue"><i class="fa-solid fa-pen"></i></span>
+                            Grammar
+                        </div>
+                        <div class="perf-val" id="val-gram">92%</div>
+                        <div class="perf-bar-bg"><div class="perf-bar-fill blue" id="bar-gram" style="width: 92%"></div></div>
+                    </div>
+
+                    <div class="perf-metric">
+                        <div class="perf-label">
+                            <span class="icon green"><i class="fa-solid fa-book-open"></i></span>
+                            Vocabulary
+                        </div>
+                        <div class="perf-val" id="val-vocab">89%</div>
+                        <div class="perf-bar-bg"><div class="perf-bar-fill green" id="bar-vocab" style="width: 89%"></div></div>
+                    </div>
+
+                    <div class="perf-metric">
+                        <div class="perf-label">
+                            <span class="icon orange"><i class="fa-solid fa-heart-pulse"></i></span>
+                            Fluency
+                        </div>
+                        <div class="perf-val" id="val-fluen">97%</div>
+                        <div class="perf-bar-bg"><div class="perf-bar-fill orange" id="bar-fluen" style="width: 97%"></div></div>
+                    </div>
+
+                    <div class="perf-metric">
+                        <div class="perf-label">
+                            <span class="icon yellow"><i class="fa-solid fa-face-smile"></i></span>
+                            Confidence
+                        </div>
+                        <div class="perf-val" id="val-conf">94%</div>
+                        <div class="perf-bar-bg"><div class="perf-bar-fill yellow" id="bar-conf" style="width: 94%"></div></div>
+                    </div>
+                </div>
+
+                <div class="spacer"></div>
+
+                <!-- Difficulty Card -->
+                <div class="cyber-panel difficulty-panel">
+                    <div class="diff-header"><i class="fa-solid fa-chart-column"></i> DIFFICULTY</div>
+                    <div class="diff-level text-gold">INTERMEDIATE</div>
+                    <div class="diff-stars">
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-solid fa-star"></i>
+                        <i class="fa-regular fa-star"></i>
+                    </div>
+                </div>
+
+            </aside>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="cyber-footer">
+            <div class="footer-left">
+                <button class="cyber-btn-outline" id="btn-pause"><i class="fa-solid fa-pause"></i> PAUSE</button>
+                <button class="cyber-btn-outline danger" id="btn-quit"><i class="fa-solid fa-square"></i> QUIT</button>
+            </div>
+            
+            <div class="footer-center">
+                <div class="footer-stat">
+                    <span class="f-label"><i class="fa-solid fa-star"></i> PROGRESS</span>
+                    <div class="f-val">2 / 5</div>
+                    <div class="f-bar-bg"><div class="f-bar-fill" style="width: 40%"></div></div>
+                </div>
+                <div class="footer-stat">
+                    <span class="f-label"><i class="fa-solid fa-star text-gold"></i> XP EARNED</span>
+                    <div class="f-val text-gold" id="earned-xp">+0 XP</div>
+                </div>
+                <div class="footer-stat">
+                    <span class="f-label"><i class="fa-solid fa-coins text-gold"></i> COINS EARNED</span>
+                    <div class="f-val text-gold" id="earned-coins">+0</div>
+                </div>
+            </div>
+            
+            <div class="footer-right">
+                <button class="cyber-btn-primary" id="btn-start">START <i class="fa-solid fa-play"></i></button>
+            </div>
+        </footer>
+
+    </div>
+    <script src="script.js?v=20260811a"></script>
+</body>
+</html>

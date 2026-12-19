@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Word Scramble</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=20260812mobile3">
+</head>
+<body>
+    <div class="game-container">
+        <!-- TOP NAV -->
+        <header class="top-nav">
+            <button class="quit-btn" id="btnQuit"><i class="fa-solid fa-xmark"></i> QUIT</button>
+            
+            <div class="title-board">
+                <div class="wood-board">
+                    <span class="sub-title">AI VOICE BUDDY</span>
+                    <h1 class="main-title">WORD <span class="highlight">SCRAMBLE</span></h1>
+                </div>
+                <div class="subtitle-banner">
+                    <i class="fa-solid fa-volume-high speaker-icon"></i> Unscramble the letters and speak the correct word!
+                </div>
+            </div>
+
+            <div class="user-stats">
+                <div class="stat-pill">
+                    <div class="stat-icon coin-icon"><i class="fa-solid fa-coins"></i></div>
+                    <div class="stat-info">
+                        <span class="stat-val">250</span>
+                        <span class="stat-label">Coins</span>
+                    </div>
+                </div>
+                <div class="stat-pill">
+                    <div class="stat-icon xp-icon">XP</div>
+                    <div class="stat-info">
+                        <span class="stat-val">100</span>
+                        <span class="stat-label">XP</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- PROGRESS ROW -->
+        <div class="progress-row">
+            <div class="progress-pill streak-pill">
+                <i class="fa-solid fa-fire fire-icon"></i>
+                <div class="pill-info">
+                    <span class="pill-label">Streak</span>
+                    <span class="pill-val">12 Days</span>
+                </div>
+            </div>
+            <div class="progress-pill level-pill">
+                <i class="fa-solid fa-mountain mountain-icon"></i>
+                <div class="pill-info">
+                    <span class="pill-label">Level</span>
+                    <span class="pill-val">23 / 500</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- MAIN PLAY AREA -->
+        <main class="play-area">
+            
+            <div class="character-section">
+                <div class="robot-avatar">
+                    <i class="fa-solid fa-robot"></i>
+                </div>
+                <div class="speech-bubble">
+                    <div class="bubble-header">
+                        <div class="bubble-icon"><i class="fa-solid fa-volume-high"></i></div>
+                        <span class="bubble-name">AI Voice Buddy</span>
+                    </div>
+                    <p class="bubble-text">Unscramble the letters to make a meaningful English word. Ready? Let's go!</p>
+                </div>
+                
+                <div class="challenge-board">
+                    <div class="purple-speaker"><i class="fa-solid fa-volume-high"></i></div>
+                    <span class="challenge-text">Tap to Hear<br>Challenge</span>
+                </div>
+            </div>
+
+            <div class="parchment-board">
+                <div class="question-pill">Question 3 / 10</div>
+                
+                <div class="tiles-container">
+                    <div class="tile">O</div>
+                    <div class="tile">L</div>
+                    <div class="tile">H</div>
+                    <div class="tile">C</div>
+                    <div class="tile">O</div>
+                    <div class="tile">S</div>
+                </div>
+                
+                <div class="blanks-container">
+                    <div class="blank"></div>
+                    <div class="blank"></div>
+                    <div class="blank"></div>
+                    <div class="blank"></div>
+                    <div class="blank"></div>
+                    <div class="blank"></div>
+                </div>
+
+                <div class="mic-section">
+                    <div class="audio-wave left-wave">
+                        <span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                    <button class="mic-btn">
+                        <i class="fa-solid fa-microphone"></i>
+                    </button>
+                    <div class="audio-wave right-wave">
+                        <span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                </div>
+                <p class="mic-instruction">Tap the mic and <span class="green-text">speak</span> your answer</p>
+
+                <div class="lantern-img">
+                    <i class="fa-solid fa-fire-flame-curved"></i>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- BOTTOM SECTION -->
+        <div class="bottom-section">
+            
+            <div class="hint-section">
+                <div class="hint-label">NEED A HINT?</div>
+                <div class="hint-cards">
+                    <div class="hint-card">
+                        <div class="hint-card-header"><i class="fa-solid fa-lightbulb"></i> Hint 1</div>
+                        <p class="hint-text">You go here to learn.</p>
+                        <div class="hint-cost free">FREE</div>
+                    </div>
+                    <div class="hint-card">
+                        <div class="hint-card-header"><i class="fa-solid fa-lightbulb"></i> Hint 2</div>
+                        <p class="hint-text">It has classes and teachers.</p>
+                        <div class="hint-cost"><i class="fa-solid fa-coins"></i> 10</div>
+                    </div>
+                    <div class="hint-card">
+                        <div class="hint-card-header"><i class="fa-solid fa-lightbulb"></i> Hint 3</div>
+                        <p class="hint-text">Children and students come here.</p>
+                        <div class="hint-cost"><i class="fa-solid fa-coins"></i> 15</div>
+                    </div>
+                    <div class="hint-card purple-hint">
+                        <div class="hint-card-header">Reveal Letter</div>
+                        <p class="hint-text">Reveal any one letter.</p>
+                        <div class="hint-cost"><i class="fa-solid fa-coins"></i> 20</div>
+                        <div class="magnify-glass">A</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="feedback-banner success">
+                <img src="assets/images/trophy.png" alt="Trophy" class="trophy-img">
+                <div class="feedback-content">
+                    <h2 class="feedback-title">CORRECT! 🎉</h2>
+                    <p class="feedback-desc">Great job! The word is <span class="correct-word">SCHOOL</span></p>
+                    <div class="feedback-rewards">
+                        <span class="xp-reward"><i class="fa-solid fa-star"></i> +20 XP</span>
+                        <span class="coin-reward"><i class="fa-solid fa-coins"></i> +10 Coins</span>
+                    </div>
+                </div>
+                <div class="feedback-audio">
+                    <div class="audio-btn"><i class="fa-solid fa-volume-high"></i></div>
+                    <span>Tap to Hear<br>Feedback</span>
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn-try-again"><i class="fa-solid fa-arrow-rotate-right"></i> TRY AGAIN</button>
+                <button class="btn-next-word">NEXT WORD <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+
+        </div>
+
+
+        <!-- MODALS -->
+        <div class="modal-overlay" id="levelCompleteModal" style="display: none;">
+            <div class="modal-content">
+                <h2>🎉 LEVEL COMPLETE!</h2>
+                <h3 id="modalLevelText">Level 1</h3>
+                <p id="modalQuestionsText">10 / 10 Questions</p>
+                <div class="modal-stats">
+                    <div>⭐ XP Earned: <span id="modalXp">+0</span></div>
+                    <div>🪙 Coins Earned: <span id="modalCoins">+0</span></div>
+                    <div>🔥 Streak: <span id="modalStreak">0 Days</span></div>
+                </div>
+                <button id="btnContinueLevel" class="btn-primary">CONTINUE <i class="fa-solid fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <div class="modal-overlay" id="scoreModal" style="display: none;">
+            <div class="modal-content">
+                <h2>GAME PAUSED</h2>
+                <h3>Your Current Score</h3>
+                <div class="modal-stats">
+                    <div>🏆 Level: <span id="scoreModalLevel">1</span></div>
+                    <div>⭐ Total XP: <span id="scoreModalXp">0</span></div>
+                    <div>🪙 Total Coins: <span id="scoreModalCoins">0</span></div>
+                </div>
+                <div style="display:flex; gap:10px; margin-top:15px;">
+                    <button id="btnResume" class="btn-primary" style="background: #16a34a;">RESUME</button>
+                    <a href="../../index.html" class="btn-primary" style="background: #ef4444; text-decoration: none; display: flex; align-items: center; justify-content: center;">QUIT</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js?v=20260812mobile2"></script>
+</body>
+</html>

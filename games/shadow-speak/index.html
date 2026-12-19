@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shadow Speak</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="../../style.css?v=20260811ap"> <!-- Base styles -->
+    <link rel="stylesheet" href="style_v2.css?v=20260812mobile4"> <!-- Game specific styles -->
+</head>
+<body class="shadow-speak-theme">
+    <div class="game-container">
+        
+        <!-- Header / Top Bar -->
+        <header class="top-bar">
+            <div class="top-left">
+                <a href="../../index.html" class="btn-back"><i class="fa-solid fa-arrow-left"></i> BACK TO GAMES</a>
+                <div class="round-indicator">
+                    <span class="round-label">ROUND</span>
+                    <span class="round-value" id="round-value">1 / 5</span>
+                </div>
+                <button class="btn-primary-glow btn-start-top" id="btn-next">START GAME <i class="fa-solid fa-play"></i></button>
+            </div>
+            
+            <div class="top-center">
+                <h1 class="glow-title">SHADOW SPEAK</h1>
+                <p class="subtitle">✦ Speak in the Dark. Improve in Every Spark. ✦</p>
+            </div>
+            
+            <div class="top-right">
+                <div class="stat-box"><i class="fa-solid fa-star text-yellow"></i> <span>XP</span><strong id="xp-val">0</strong></div>
+                <div class="stat-box"><i class="fa-solid fa-coins text-gold"></i> <span>COINS</span><strong id="coin-val">0</strong></div>
+                <div class="stat-box"><i class="fa-solid fa-heart text-red"></i> <span>LIVES</span><strong id="lives-val">3</strong></div>
+                <div class="time-circle">
+                    <span class="time-label">TIME LEFT</span>
+                    <span class="time-value" id="game-timer">20s</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Game Grid -->
+        <main class="main-grid">
+                <div class="panel how-to-play">
+                    <h2 class="panel-title text-blue">HOW TO PLAY</h2>
+                    <ul class="rules-list">
+                        <li>
+                            <div class="rule-icon bg-blue"><i class="fa-solid fa-robot"></i></div>
+                            <p>AI gives you a spoken clue.</p>
+                        </li>
+                        <li>
+                            <div class="rule-icon bg-blue-outline"><i class="fa-solid fa-eye-slash"></i></div>
+                            <p>The target word is hidden.</p>
+                        </li>
+                        <li>
+                            <div class="rule-icon bg-purple-outline"><i class="fa-solid fa-microphone"></i></div>
+                            <p>Speak your guess when it's your turn.</p>
+                        </li>
+                        <li>
+                            <div class="rule-icon bg-purple"><i class="fa-solid fa-trophy"></i></div>
+                            <p>Answer correctly to win points!</p>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="panel ai-buddy-panel">
+                    <div class="panel-header">
+                        <h2 class="panel-title text-purple">AI BUDDY</h2>
+                    </div>
+                    <div class="chat-row">
+                        <div class="ai-avatar big bg-blue"><i class="fa-solid fa-robot"></i></div>
+                        <div class="chat-bubble ai-bubble" id="ai-message">
+                            Click START GAME to begin.
+                        </div>
+                        <div class="soundwave purple" id="ai-soundwave" style="visibility: hidden;">
+                            <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                            <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                            <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="panel your-clue-panel">
+                    <h2 class="panel-title text-purple text-center">YOUR GUESS</h2>
+                    <div class="clue-active-area">
+                        <div class="mic-section">
+                            <div class="mic-ring glow-purple-blue" id="mic-ring">
+                                <button class="mic-btn" id="mic-btn" disabled><i class="fa-solid fa-microphone"></i></button>
+                            </div>
+                            <p class="status-text text-muted" id="status-text">Wait for AI...</p>
+                        </div>
+                        
+                        <div class="center-timer">
+                            <div class="circle-progress purple">
+                                <div class="inner-circle">
+                                    <span class="time-large" id="center-timer-val">20s</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="live-transcript">
+                            <h3 class="transcript-title text-blue">YOU SAID:</h3>
+                            <p class="transcript-text" id="transcript-text">...</p>
+                        </div>
+                    </div>
+                    
+                    <div class="clue-footer">
+                        <p class="instruction" id="clue-instruction">Listen carefully to my clue...</p>
+                        <button class="btn-finish" id="btn-finish" disabled>FINISH ANSWER</button>
+                    </div>
+                </div>
+
+                <div class="panel score-board">
+                    <h2 class="panel-title text-blue">SCORE BOARD</h2>
+                    <div class="score-row">
+                        <span>Correct Guess</span>
+                        <span class="text-green" id="score-correct-guess">+50 XP</span>
+                    </div>
+                    <div class="score-row">
+                        <span>Second Guess</span>
+                        <span class="text-green" id="score-second-guess">+30 XP</span>
+                    </div>
+                    <div class="score-row">
+                        <span>Time Bonus</span>
+                        <span class="text-green" id="score-time-bonus">+20 XP</span>
+                    </div>
+                    <div class="score-divider"></div>
+                    <div class="score-row total">
+                        <span class="text-yellow">TOTAL SCORE</span>
+                        <span class="text-yellow" id="score-total-val">0 XP</span>
+                    </div>
+                </div>
+
+                <div class="panel performance-panel">
+                    <h2 class="panel-title text-purple text-center">PERFORMANCE</h2>
+                    
+                    <div class="perf-row">
+                        <div class="perf-icon bg-green"><i class="fa-solid fa-microphone"></i></div>
+                        <div class="perf-details">
+                            <div class="perf-header">
+                                <span>PRONUNCIATION</span>
+                                <span id="perf-val-pronunciation">0%</span>
+                            </div>
+                            <div class="perf-bar"><div class="fill bg-green" id="perf-bar-pronunciation" style="width: 0%"></div></div>
+                        </div>
+                    </div>
+                    
+                    <div class="perf-row">
+                        <div class="perf-icon bg-blue"><i class="fa-solid fa-book-open"></i></div>
+                        <div class="perf-details">
+                            <div class="perf-header">
+                                <span>GRAMMAR</span>
+                                <span id="perf-val-grammar">0%</span>
+                            </div>
+                            <div class="perf-bar"><div class="fill bg-blue" id="perf-bar-grammar" style="width: 0%"></div></div>
+                        </div>
+                    </div>
+                    
+                    <div class="perf-row">
+                        <div class="perf-icon bg-orange"><i class="fa-solid fa-wave-square"></i></div>
+                        <div class="perf-details">
+                            <div class="perf-header">
+                                <span>FLUENCY</span>
+                                <span id="perf-val-fluency">0%</span>
+                            </div>
+                            <div class="perf-bar"><div class="fill bg-orange" id="perf-bar-fluency" style="width: 0%"></div></div>
+                        </div>
+                    </div>
+                    
+                    <div class="perf-row">
+                        <div class="perf-icon bg-purple"><i class="fa-solid fa-shield-halved"></i></div>
+                        <div class="perf-details">
+                            <div class="perf-header">
+                                <span>CONFIDENCE</span>
+                                <span id="perf-val-confidence">0%</span>
+                            </div>
+                            <div class="perf-bar"><div class="fill bg-purple" id="perf-bar-confidence" style="width: 0%"></div></div>
+                        </div>
+                    </div>
+                    
+                    <div class="perf-row">
+                        <div class="perf-icon bg-cyan"><i class="fa-solid fa-cube"></i></div>
+                        <div class="perf-details">
+                            <div class="perf-header">
+                                <span>VOCABULARY</span>
+                                <span id="perf-val-vocabulary">0%</span>
+                            </div>
+                            <div class="perf-bar"><div class="fill bg-cyan" id="perf-bar-vocabulary" style="width: 0%"></div></div>
+                        </div>
+                    </div>
+                    
+                    <div class="perf-row">
+                        <div class="perf-icon bg-yellow"><i class="fa-solid fa-lightbulb"></i></div>
+                        <div class="perf-details">
+                            <div class="perf-header">
+                                <span>ACCURACY</span>
+                                <span id="perf-val-accuracy">0%</span>
+                            </div>
+                            <div class="perf-bar"><div class="fill bg-yellow" id="perf-bar-accuracy" style="width: 0%"></div></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="panel progress-panel">
+                    <h2 class="panel-title text-purple text-center">PROGRESS</h2>
+                    <div class="progress-text-center">
+                        <span class="text-green" id="progress-text">0 / 5</span> ROUNDS COMPLETED
+                    </div>
+                    <div class="segmented-progress-bar" id="progress-bars">
+                        <div class="seg inactive"></div>
+                        <div class="seg inactive"></div>
+                        <div class="seg inactive"></div>
+                        <div class="seg inactive"></div>
+                        <div class="seg inactive"></div>
+                    </div>
+                </div>
+                
+                <div class="panel rewards-panel">
+                    <h2 class="panel-title text-purple text-center">REWARDS</h2>
+                    <div class="rewards-grid">
+                        <div class="reward-box">
+                            <span class="reward-label">XP EARNED</span>
+                            <div class="reward-val"><i class="fa-solid fa-star text-yellow"></i> <span id="reward-xp">0</span></div>
+                        </div>
+                        <div class="reward-box">
+                            <span class="reward-label">COINS EARNED</span>
+                            <div class="reward-val"><i class="fa-solid fa-coins text-gold"></i> <span id="reward-coins">0</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel ai-guess-panel">
+                    <div class="guess-header">
+                        <h2 class="panel-title text-blue">RESULT</h2>
+                    </div>
+                    
+                    <div class="chat-row align-center">
+                        <div class="chat-bubble dark-border" id="result-text" style="width: 100%; text-align: center; font-size: 1.1rem; font-weight: 700;">
+                            ...
+                        </div>
+                    </div>
+                </div>
+        </main>
+
+        <!-- Bottom Action Bar -->
+        <footer class="bottom-bar">
+            <div class="bottom-left">
+                <button class="btn-action outline-purple" id="btn-hint">
+                    <i class="fa-solid fa-lightbulb"></i> HINT
+                    <div class="cost"><i class="fa-solid fa-coins text-gold"></i> <span id="hint-cost">3</span></div>
+                </button>
+            </div>
+            
+            <div class="bottom-center">
+                <button class="btn-action outline-blue" id="btn-replay"><i class="fa-solid fa-rotate-right"></i> REPLAY AI</button>
+                <button class="btn-action outline-purple" id="btn-skip"><i class="fa-solid fa-forward-step"></i> SKIP ROUND</button>
+            </div>
+            
+            <div class="bottom-right">
+                
+            </div>
+        </footer>
+
+        <!-- Final Results Overlay -->
+        <div class="overlay hidden" id="game-over-overlay">
+            <div class="overlay-panel">
+                <h1 class="glow-title" id="game-over-title">GAME COMPLETE</h1>
+                <h3 class="text-blue" id="game-over-subtitle">5 / 5 Rounds Finished</h3>
+                
+                <div class="results-grid">
+                    <div class="result-box">
+                        <span>TOTAL XP</span>
+                        <div class="val text-yellow"><i class="fa-solid fa-star"></i> <span id="final-xp">0</span></div>
+                    </div>
+                    <div class="result-box">
+                        <span>TOTAL COINS</span>
+                        <div class="val text-gold"><i class="fa-solid fa-coins"></i> <span id="final-coins">0</span></div>
+                    </div>
+                    <div class="result-box">
+                        <span>OVERALL SCORE</span>
+                        <div class="val text-green"><i class="fa-solid fa-fire"></i> <span id="final-score">0</span></div>
+                    </div>
+                </div>
+                
+                <div class="overlay-actions">
+                    <button class="btn-primary-glow" id="btn-play-again"><i class="fa-solid fa-rotate-right"></i> PLAY AGAIN</button>
+                    <a href="../../index.html" class="btn-action outline-purple"><i class="fa-solid fa-house"></i> BACK TO GAMES</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <script src="script.js?v=20260812finalfix2"></script>
+</body>
+</html>
